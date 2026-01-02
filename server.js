@@ -4,8 +4,13 @@ import fetch from "node-fetch";
 const app = express();
 app.use(express.json());
 
-// 🔒 METS TA CLÉ OPENAI ICI (PAS DANS L’APP)
-const OPENAI_API_KEY = "TA_CLE_OPENAI_ICI";
+// ⚠️ La clé doit venir des variables Render
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+
+// ✅ Route de test (OBLIGATOIRE)
+app.get("/", (req, res) => {
+  res.send("✅ Serveur IA actif");
+});
 
 app.post("/ia", async (req, res) => {
   const question = req.body.question;
@@ -25,7 +30,7 @@ app.post("/ia", async (req, res) => {
             {
               role: "system",
               content:
-                "Tu es un chef. Donne des recettes claires, détaillées, en français simple."
+                "Tu es un chef. Donne une recette claire et détaillée en français simple."
             },
             {
               role: "user",
@@ -49,6 +54,9 @@ app.post("/ia", async (req, res) => {
   }
 });
 
-app.listen(3000, () => {
-  console.log("✅ Serveur IA lancé sur le port 3000");
+// ✅ PORT compatible Render
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("✅ Serveur IA démarré sur le port " + PORT);
 });
